@@ -631,6 +631,7 @@ const REALISTIC_GARMENT =
    ⚠️ location 은 반드시 global — us-central1 은 404 (모델 미배포).
    ============================================================ */
 const VERTEX_LOCATION = "global";
+let aiStudioBlockedUntil = 0;
 let vertexTokenCache = { token: null, exp: 0 };
 
 function b64url(buf) {
@@ -2038,6 +2039,8 @@ async function handleGenerate(req, res, hold) {
 
   // Gemini 한 번 호출(타임아웃 포함). 네트워크 예외(hang/AbortError 포함)는 upstream 없이 반환.
   async function callGemini(model, isPro, timeoutMs, shotIdx = 0) {
+    // AI Studio 크레딧 소진(402)을 본 직후 10분은 바로 실패로 돌려 Vertex 로 넘긴다(시간 낭비 방지).
+    if (Date.now() < aiStudioBlockedUntil) return { upstream: { status: 402, ok: false, text: async () => "AI Studio 402 skip" } };
     const endpoint =
       "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
     const controller = new AbortController();
@@ -2049,6 +2052,10 @@ async function handleGenerate(req, res, hold) {
         body: JSON.stringify(bodyFor(isPro, shotIdx)),
         signal: controller.signal,
       });
+      if (upstream.status === 402) {
+        aiStudioBlockedUntil = Date.now() + 10 * 60 * 1000;
+        console.error("[generate] AI Studio 402(선불 크레딧 소진) → 10분간 Vertex 로");
+      }
       return { upstream };
     } catch (e) {
       return { networkError: e };
@@ -2068,7 +2075,9 @@ async function handleGenerate(req, res, hold) {
     if (!up) return true;
     // ⚠️ 429(RESOURCE_EXHAUSTED)도 "잠시 후 되는" 실패다. 빠져 있어서 폴백도
     //    재시도도 안 타고 원문 JSON 이 그대로 화면에 떴다(실측 2026-08-13).
-    return up.status === 404 || up.status === 429 ||
+    // 402·403 = AI Studio 선불 크레딧 소진/결제 문제(2026-11-29 실측: 402 "prepayment credits are depleted").
+    //    폴백 없이 사용자에게 "오류 402" 가 그대로 떴다 → Vertex(별도 결제) 로 넘긴다.
+    return up.status === 402 || up.status === 403 || up.status === 404 || up.status === 429 ||
       (up.status >= 500 && up.status <= 599);
   }
 
@@ -2481,7 +2490,8 @@ async function handleGenerate(req, res, hold) {
     // ⚠️ 이미지 모델의 429(RESOURCE_EXHAUSTED)를 그대로 넘기면 앱은 429 를 **크레딧 부족**으로
     //    읽는다 — 크레딧이 있는데 충전 시트가 떴다(2026-09-23 iOS 스윕 H2). 우리 쿼터의 429 는
     //    위에서 이미 따로 돌려주므로, 여기 오는 429 는 전부 업스트림 혼잡이다 → 503.
-    if (upstream.status === 404 || upstream.status === 429 || upstream.status >= 500) {
+    // 업스트림 402·403(구글 쪽 결제 문제)도 503 으로 — 402 를 넘기면 앱이 "크레딧 충전" 버튼을 띄운다(2026-11-29).
+    if (upstream.status === 402 || upstream.status === 403 || upstream.status === 404 || upstream.status === 429 || upstream.status >= 500) {
       return res.status(503).json({
         error: BUSY_MSG,
         busy: true,
