@@ -1,0 +1,129 @@
+{
+ "purpose": "신박한 컨셉 2차 20종 시안(오너: 다른 신박한 컨셉도 20개). 1차 20종과 안 겹침.",
+ "model": "Nano Banana Pro, 3:4, 2K, 힉스필드 웹 무제한",
+ "reference_dir": "/Users/home/Documents/higgsfield-model-images/sets/2026-11-21_persona4-idphoto/owner_pick/",
+ "out_dir": "/Users/home/Documents/higgsfield-model-images/sets/2026-12-08_wow20b/out/",
+ "check": "1차와 같음: 동일인, 대두 아님, 손·몸 정상, 프롬프트에 없는 글자·실제 로고 없음. 글자가 계속 나오면 문구 추가보다 배경을 단순하게 바꿀 것. 탈락본은 x_ 접두어로 남기고 qa_log 에 기록.",
+ "items": [
+  {
+   "n": 1,
+   "key": "band_of_me",
+   "ref": "v5_3_cat_263c9926.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. Four copies of the person from the reference playing together as an indie band in a cozy garage studio: one on drums, one on electric guitar, one on bass, one singing at the mic. All four have the identical face but different outfits and hairstyles that suit them, each with a different expression. Warm string lights, amps, rugs, candid live-rehearsal photo. Plain gear with no brand names, no logos, no text anywhere."
+  },
+  {
+   "n": 2,
+   "key": "life_timeline",
+   "ref": "8_곰상_3149c872.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. Five framed photos of the same person from the reference hung in a neat row on a plain white wall, showing them as a 1-year-old baby, a 7-year-old child, a 17-year-old student, as they are now, and at 70 years old with grey hair. Every photo clearly shows the same face growing up and aging naturally. Soft gallery light, simple wooden frames, nothing written on the wall."
+  },
+  {
+   "n": 3,
+   "key": "museum_selfie",
+   "ref": "v2_2_puppy_9ec4b13c.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference taking a phone selfie in a classical art museum in front of a large gilded-frame Renaissance oil painting of themselves in period costume. The painted face and the real face are clearly the same person. The real person grins at the camera; the painting looks serious. Quiet gallery, warm spotlights, no label cards, no text."
+  },
+  {
+   "n": 4,
+   "key": "moon_astronaut",
+   "ref": "1_강아지상_c64a1477.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference as an astronaut standing on the moon, helmet visor raised so their face is fully visible, Earth rising huge in the black sky behind them. Bright white spacesuit with no flags, patches or lettering. Grey lunar dust, boot prints, crisp hard sunlight. Cinematic space photo."
+  },
+  {
+   "n": 5,
+   "key": "gacha_capsule",
+   "ref": "v4_1_rabbit_0512aa98.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. Macro photo of a clear plastic capsule-toy ball just opened on a table, with a fully realistic tiny 5 cm person (the person from the reference, normal adult proportions, not chibi) climbing out of the half-open capsule and waving. More closed colorful capsules around, a plain unlabeled capsule machine softly blurred behind. Playful, bright, shallow depth of field. No text, no logos."
+  },
+  {
+   "n": 6,
+   "key": "latte_art",
+   "ref": "4_고양이상_a26cbf6c.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. Overhead photo of a cappuccino in a white ceramic cup on a wooden cafe table; the milk-foam latte art is a detailed, recognizable portrait of the face of the person from the reference, drawn in foam and cocoa. The real person's hands hold the saucer at the edge of the frame. Warm morning light, cozy cafe."
+  },
+  {
+   "n": 7,
+   "key": "cloud_face",
+   "ref": "v5_2_puppy_8ae59e03.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. Wide shot of a green hill under a huge blue summer sky where the white cumulus clouds form a giant, clearly recognizable portrait of the face of the person from the reference. The real person stands small on the hill looking up at it, seen at a slight angle so part of their face shows. Dreamy, bright, wide-angle landscape photo."
+  },
+  {
+   "n": 8,
+   "key": "sand_sculpture",
+   "ref": "8_곰상_3149c872.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A giant 3-meter sand sculpture of the head and shoulders of the person from the reference on a sunny beach, carved in fine realistic detail, and the real person standing next to it in summer clothes, copying its expression. Blue sea, a few blurred beachgoers, bright daylight. No signs, no text."
+  },
+  {
+   "n": 9,
+   "key": "knitted_doll",
+   "ref": "v5_3_cat_263c9926.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference holding up a handmade knitted amigurumi doll of themselves next to their face: the doll copies their hairstyle, outfit colors and face in yarn form. The real person makes a funny matching expression with the doll. Cozy room, soft window light, candid phone photo."
+  },
+  {
+   "n": 10,
+   "key": "photo_strip_1920s",
+   "ref": "1_강아지상_c64a1477.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A vintage 1920s sepia photobooth strip of four frames lying on an old wooden desk, featuring the person from the reference in 1920s attire and hairstyle that suit them, making four different playful poses. Authentic aged silver-print texture, slight scratches, curled paper edges. No writing on the strip."
+  },
+  {
+   "n": 11,
+   "key": "comic_page",
+   "ref": "v4_1_rabbit_0512aa98.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A printed comic-book page lying on a desk: four panels in vivid modern comic art showing the person from the reference as a superhero discovering their powers. The drawn face keeps their real features recognizably. All speech bubbles are empty. No words anywhere."
+  },
+  {
+   "n": 12,
+   "key": "lookalike_dog",
+   "ref": "4_고양이상_a26cbf6c.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference cheek to cheek with a fluffy dog whose face funnily resembles them (same expression, similar hair color and vibe), both looking at the camera with the same face pull. Bright park, candid phone photo, hilarious and heartwarming."
+  },
+  {
+   "n": 13,
+   "key": "shadow_hero",
+   "ref": "v2_2_puppy_9ec4b13c.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference standing in an ordinary hallway in casual clothes, while their shadow cast on the white wall beside them is the silhouette of a caped superhero striking a heroic pose. Dramatic single light source, cinematic, playful. No text."
+  },
+  {
+   "n": 14,
+   "key": "mirror_joseon",
+   "ref": "8_곰상_3149c872.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference in modern casual clothes looking into an antique wooden mirror, but the reflection shows the same person in Joseon-era hanbok and traditional headwear that suit them, looking back. Traditional hanok room, soft paper-window light. Mysterious and beautiful. No text."
+  },
+  {
+   "n": 15,
+   "key": "painting_self",
+   "ref": "v5_2_puppy_8ae59e03.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. The person from the reference in a paint-splattered apron standing at an easel in a sunlit art studio, finishing a large expressive oil portrait of themselves. The painted face clearly matches the real face. Brushes, palette, canvases leaning on walls. Natural light, documentary photo. No text."
+  },
+  {
+   "n": 16,
+   "key": "stained_glass",
+   "ref": "1_강아지상_c64a1477.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A tall gothic cathedral stained-glass window whose central panel is a glowing portrait of the person from the reference, made of colored glass pieces and lead lines but clearly recognizable. Sunlight streams through, casting colored light on the stone floor. Awe-inspiring. No text or inscriptions."
+  },
+  {
+   "n": 17,
+   "key": "novel_cover",
+   "ref": "v5_3_cat_263c9926.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A hardcover novel standing upright on a plain wooden table, its cover a soft painterly illustration of the person from the reference reading under a cherry blossom tree. The cover title reads only 'SPRING DAYS' in elegant serif. Plain blurred background with no other books or signs. The only text anywhere is 'SPRING DAYS'."
+  },
+  {
+   "n": 18,
+   "key": "wanted_poster",
+   "ref": "4_고양이상_a26cbf6c.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. An old western wanted poster nailed to a weathered wooden wall, with a sepia photo of the person from the reference smirking. Large letters read only 'WANTED' at the top and 'FOR STEALING HEARTS' below the photo. Aged paper, torn corners, dusty sunlight. No other text."
+  },
+  {
+   "n": 19,
+   "key": "flooded_office",
+   "ref": "v4_1_rabbit_0512aa98.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. Surreal underwater photo: the person from the reference sitting calmly at an office desk completely underwater, typing on a laptop while colorful tropical fish swim around and light rays shimmer from above. Their hair floats gently, a few bubbles rise. Cinematic, dreamlike, photorealistic. No text on screens or walls."
+  },
+  {
+   "n": 20,
+   "key": "fashion_week_street",
+   "ref": "8_곰상_3149c872.png",
+   "prompt": "Use the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A street-style photographer snapshot of the person from the reference walking confidently outside a fashion-week venue in a sharp oversized coat, captured mid-stride with photographers blurred behind. Plain stone building facade, no signs, no logos, no text. Editorial, crisp, natural daylight."
+  }
+ ]
+}
