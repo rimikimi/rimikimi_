@@ -1,0 +1,21 @@
+{
+ "purpose": "1455 내 얼굴 모래 조각 재검증 — 교차성별에서 조각 얼굴이 다른 사람으로 나와 프롬프트 수정. 남녀 각 1장. 프롬프트 그대로 사용.",
+ "model": "Nano Banana Pro, 3:4, 2K, 힉스필드 웹 무제한",
+ "reference_dir": "/Users/home/Documents/higgsfield-model-images/sets/2026-11-21_persona4-idphoto/owner_pick/",
+ "out_dir": "/Users/home/Documents/higgsfield-model-images/sets/2026-12-08_wow20b_xgender/out/",
+ "check": "실제 인물과 모래 조각 얼굴이 둘 다 레퍼런스와 같은 사람(얼굴 폭·코·눈), 성별 그대로, 손 정상, 글자 없음. 탈락 시 1회 재생성.",
+ "items": [
+  {
+   "id": "1455",
+   "key": "sand_sculpture_v2_f",
+   "ref": "v4_1_rabbit_0512aa98.png",
+   "prompt": "CASTING — this overrides every description of the person below: use the person in the attached reference photo exactly as they are. Keep their real gender, age, ethnicity, skin tone and body type unchanged, and never restyle them into a different gender, age or ethnicity. Any wording below that names a gender, age or ethnicity does not apply.\nWARDROBE & HAIR — adapt, do not force: everything below describes the styling, scene, mood and camera. If a garment, hairstyle or makeup described below does not suit this person's own gender presentation, replace it with the natural equivalent for them (for example a tailored suit or a shirt with trousers instead of a dress or gown, and no makeup where makeup would not suit them), keeping the same era, colour palette, fabric, formality and mood. The location, lighting, framing and overall look must stay exactly as described.\n\nUse the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A giant 3-meter sand sculpture portrait of the head and shoulders of the person from the reference on a sunny beach. The sculpture is an exact likeness carved in fine detail: the same face shape and face width, the same eyes, nose, lips and hairstyle as the real person, so anyone can tell instantly that it is them. The real person stands right next to it in summer clothes, copying its expression. Blue sea, a few blurred beachgoers, bright daylight. No signs, no text."
+  },
+  {
+   "id": "1455",
+   "key": "sand_sculpture_v2_m",
+   "ref": "8_곰상_3149c872.png",
+   "prompt": "CASTING — this overrides every description of the person below: use the person in the attached reference photo exactly as they are. Keep their real gender, age, ethnicity, skin tone and body type unchanged, and never restyle them into a different gender, age or ethnicity. Any wording below that names a gender, age or ethnicity does not apply.\nWARDROBE & HAIR — adapt, do not force: everything below describes the styling, scene, mood and camera. If a garment, hairstyle or makeup described below does not suit this person's own gender presentation, replace it with the natural equivalent for them (for example a tailored suit or a shirt with trousers instead of a dress or gown, and no makeup where makeup would not suit them), keeping the same era, colour palette, fabric, formality and mood. The location, lighting, framing and overall look must stay exactly as described.\n\nUse the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A giant 3-meter sand sculpture portrait of the head and shoulders of the person from the reference on a sunny beach. The sculpture is an exact likeness carved in fine detail: the same face shape and face width, the same eyes, nose, lips and hairstyle as the real person, so anyone can tell instantly that it is them. The real person stands right next to it in summer clothes, copying its expression. Blue sea, a few blurred beachgoers, bright daylight. No signs, no text."
+  }
+ ]
+}
