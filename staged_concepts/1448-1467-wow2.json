@@ -84,7 +84,7 @@
   "publishAt": "2026-12-20T11:00:00Z"
  },
  {
-  "id": "1455",
+  "id": "1455-dropped",
   "title": "내 얼굴 모래 조각",
   "title_en": "Sand Sculpture of Me",
   "category": "판타지 / 콘셉트",
@@ -94,7 +94,8 @@
   "sensitive": false,
   "text": "CASTING — this overrides every description of the person below: use the person in the attached reference photo exactly as they are. Keep their real gender, age, ethnicity, skin tone and body type unchanged, and never restyle them into a different gender, age or ethnicity. Any wording below that names a gender, age or ethnicity does not apply.\nWARDROBE & HAIR — adapt, do not force: everything below describes the styling, scene, mood and camera. If a garment, hairstyle or makeup described below does not suit this person's own gender presentation, replace it with the natural equivalent for them (for example a tailored suit or a shirt with trousers instead of a dress or gown, and no makeup where makeup would not suit them), keeping the same era, colour palette, fabric, formality and mood. The location, lighting, framing and overall look must stay exactly as described.\n\nUse the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A giant 3-meter sand sculpture portrait of the head and shoulders of the person from the reference on a sunny beach. The sculpture is an exact likeness carved in fine detail: the same face shape and face width, the same eyes, nose, lips and hairstyle as the real person, so anyone can tell instantly that it is them. The real person stands right next to it in summer clothes, copying its expression. Blue sea, a few blurred beachgoers, bright daylight. No signs, no text.",
   "publishAt": "2026-12-21T11:00:00Z",
-  "_hold": "xgender fail, retest"
+  "_hold": "xgender fail, retest",
+  "_dropped": "교차성별 4회 탈락(조각 얼굴 일반화) — 미사용"
  },
  {
   "id": "1456",
@@ -229,7 +230,7 @@
   "publishAt": "2026-12-26T11:00:00Z"
  },
  {
-  "id": "1467",
+  "id": "1455",
   "title": "슈퍼히어로 만화 주인공",
   "title_en": "Superhero Comic Page",
   "category": "판타지 / 콘셉트",
@@ -238,6 +239,7 @@
   ],
   "sensitive": false,
   "text": "CASTING — this overrides every description of the person below: use the person in the attached reference photo exactly as they are. Keep their real gender, age, ethnicity, skin tone and body type unchanged, and never restyle them into a different gender, age or ethnicity. Any wording below that names a gender, age or ethnicity does not apply.\nWARDROBE & HAIR — adapt, do not force: everything below describes the styling, scene, mood and camera. If a garment, hairstyle or makeup described below does not suit this person's own gender presentation, replace it with the natural equivalent for them (for example a tailored suit or a shirt with trousers instead of a dress or gown, and no makeup where makeup would not suit them), keeping the same era, colour palette, fabric, formality and mood. The location, lighting, framing and overall look must stay exactly as described.\n\nUse the attached reference photo as the identity: keep the exact same face, bone structure, eyes, nose, lips, skin tone and hairline so it is unmistakably the same real person. Photorealistic, natural head-to-body proportions (no big head, no doll face), real skin texture. A printed comic-book page lying on a desk: exactly four panels in a 2x2 layout, in vivid modern comic art showing the person from the reference as a superhero discovering their powers. The drawn face keeps their real features recognizably. All speech bubbles are empty. No hands or other people holding the page. No words anywhere.",
-  "publishAt": "2026-12-27T11:00:00Z"
+  "publishAt": "2026-12-21T11:00:00Z",
+  "_from": "1467"
  }
 ]
