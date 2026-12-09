@@ -37,7 +37,8 @@ import ALL_CONCEPTS from "./_data/concepts.json" with { type: "json" };
 // 카테고리별 생성 모델(오너 2026-10-14 "섞어서 해보자, 우선 매직부스는 2.1로") —
 // 자체 비교(18쌍): Nano Banana 2.1 은 Pro 대비 장당 1/3 가격·약 5초 빠름·손발 불량 적음, 대신 빛·명암 표현은 Pro 가 낫다.
 // 빛이 중요한 화보·웨딩·스튜디오는 Pro 유지, 그림체로 바꾸는 매직 부스부터 2.1. 2.1 이 혼잡·실패면 Pro 로 내려간다.
-const NB21_MODEL = "gemini-nano-banana-2.1";
+// 2026-12-09 오너 "매직부스는 나노바나나3로" — 2.1 → 3(Nano Banana 3). 실패(4xx 포함)면 Pro 로 내려간다.
+const NB21_MODEL = "gemini-nano-banana-3";
 const NB21_CATEGORIES = new Set(["🪄 매직 부스"]);
 const NB21_IDS = new Set(
   (Array.isArray(ALL_CONCEPTS) ? ALL_CONCEPTS : [])
@@ -2080,6 +2081,8 @@ async function handleGenerate(req, res, hold) {
     return up.status === 402 || up.status === 403 || up.status === 404 || up.status === 429 ||
       (up.status >= 500 && up.status <= 599);
   }
+  // 매직부스 1순위 모델(NB21_MODEL)은 바쁨뿐 아니라 400 등 어떤 오류든 Pro 로 넘긴다 — 새 모델이 요청 옵션을 거부해도 생성이 깨지지 않게.
+  const nbFail = (r) => isBusyFailure(r) || !r.upstream?.ok;
 
   // 남은 시간 예산. maxDuration(300s) 안에서 생성 시도 + precheck·축소·갤러리저장이
   // 모두 끝나야 한다. 예전엔 60s 라 Vertex(2K, ~42s)를 쥐어짜다 자주 잘렸다.
@@ -2239,8 +2242,8 @@ async function handleGenerate(req, res, hold) {
     async function attemptShot(shotIdx = 0) {
       if (useNb21) {
         const r0 = await callGemini(NB21_MODEL, true, budget(70000), shotIdx);
-        if (!isBusyFailure(r0)) { console.log(`[generate] 2.1 성공 shot=${shotIdx} concept=${conceptId}`); return r0; }
-        console.error("[generate] 2.1 실패 → Pro 로:", r0.networkError?.message || `HTTP ${r0.upstream?.status}`);
+        if (!nbFail(r0)) { console.log(`[generate] NB3 성공 shot=${shotIdx} concept=${conceptId}`); return r0; }
+        console.error("[generate] NB3 실패 → Pro 로:", r0.networkError?.message || `HTTP ${r0.upstream?.status}`);
       }
       // 2026-11-15: AI Studio 먼저 — Vertex 는 imageSize 2K 를 무시하고 1K(896×1200)로 돌려줬다(갤러리 실측 4장).
       const r1 = await callGemini(PRO_MODEL, true, budget(90000), shotIdx);
@@ -2385,10 +2388,10 @@ async function handleGenerate(req, res, hold) {
   let nb21Failed = false;
   if (useProEngine && useNb21) {
     result = await callGemini(NB21_MODEL, true, budget(70000));
-    if (!isBusyFailure(result)) console.log(`[generate] 2.1 성공 concept=${conceptId}`);
-    else { nb21Failed = true; console.error("[generate] 2.1 실패 → Pro 로:", result.networkError?.message || `HTTP ${result.upstream?.status}`); }
+    if (!nbFail(result)) console.log(`[generate] NB3 성공 concept=${conceptId}`);
+    else { nb21Failed = true; console.error("[generate] NB3 실패 → Pro 로:", result.networkError?.message || `HTTP ${result.upstream?.status}`); }
   }
-  if (useProEngine && (!useNb21 || isBusyFailure(result))) {
+  if (useProEngine && (!useNb21 || nb21Failed)) {
     // 1) AI Studio 로 나노바나나 프로 (1순위, 2026-11-15 순서 바꿈).
     //    Vertex 는 같은 요청(imageSize "2K")에 1K(896×1200)를 돌려줘 피부·옷이 뭉개져 보였다(오너 "AI 티").
     //    AI Studio 는 1792×2400. Vertex 는 혼잡 대비 2순위로 남긴다(2026-08-06 AI Studio 종일 503 전례).
@@ -2451,7 +2454,7 @@ async function handleGenerate(req, res, hold) {
       let again = null;
       if (useProEngine && !busyFallback && useNb21) {
         again = await callGemini(NB21_MODEL, true, budget(70000));
-        if (isBusyFailure(again)) again = await proWithRetries(10000);
+        if (nbFail(again)) again = await proWithRetries(10000);
       } else if (useProEngine && !busyFallback) {
         again = await callGemini(PRO_MODEL, true, budget(90000));
         if (isBusyFailure(again) && vertexSA()) again = await callVertexBackoff(PRO_MODEL, true, budget(90000));
